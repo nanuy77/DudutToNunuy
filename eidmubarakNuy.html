@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eid Mubarak — Nuy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#f5f0e8;
+  --sand:#e8dcc8;
+  --warm:#c9a87c;
+  --brown:#8b6e52;
+  --text:#4a3728;
+  --muted:#9e8878;
+}
+
+html,body{
+  width:100%;height:100%;
+  overflow:hidden;
+  background:var(--cream);
+  font-family:'Jost',sans-serif;
+}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+.bg-arc{position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+.bg-arc-1{width:500px;height:500px;top:-200px;right:-150px;background:radial-gradient(circle,rgba(201,168,124,.12) 0%,transparent 70%);}
+.bg-arc-2{width:400px;height:400px;bottom:-180px;left:-120px;background:radial-gradient(circle,rgba(201,168,124,.10) 0%,transparent 70%);}
+
+/* screens */
+#intro-screen,#content-screen{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:1;
+  transition:opacity .8s ease,transform .8s ease;
+}
+#content-screen{opacity:0;pointer-events:none;transform:translateY(20px);}
+#content-screen.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#intro-screen.hide{opacity:0;pointer-events:none;transform:translateY(-20px);}
+
+/* intro */
+.intro-label{
+  font-weight:200;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--warm);margin-bottom:28px;
+}
+.intro-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:36px;color:var(--text);text-align:center;
+  line-height:1.2;letter-spacing:1px;margin-bottom:6px;
+}
+.intro-title em{font-style:italic;color:var(--brown);}
+.intro-sub{
+  font-weight:200;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:52px;
+}
+
+.hearts-row{display:flex;gap:24px;align-items:center;margin-bottom:24px;}
+
+.heart-btn{
+  width:60px;height:60px;background:none;border:none;cursor:pointer;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;outline:none;
+  transition:transform .15s;
+}
+.heart-btn:hover{transform:scale(1.06);}
+.heart-btn svg{width:46px;height:46px;transition:transform .2s,opacity .2s;}
+.heart-btn.popped svg{transform:scale(0);opacity:0;}
+.hfill{fill:#e8b4a0;transition:fill .2s;}
+.hstroke{stroke:var(--warm);fill:none;stroke-width:1.4;}
+
+.particle{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:999;}
+
+.tap-hint-intro{
+  font-weight:200;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);
+  animation:blink 2.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:.35;}55%{opacity:.85;}}
+
+/* card */
+.card{
+  width:min(520px,92vw);
+  background:rgba(255,252,246,.9);
+  border:1px solid rgba(201,168,124,.3);
+  border-radius:4px;
+  padding:44px 44px 36px;
+  box-shadow:0 2px 40px rgba(74,55,40,.08);
+  backdrop-filter:blur(4px);
+  overflow:hidden;
+  position:relative;
+}
+.card-header{text-align:center;margin-bottom:24px;}
+.card-label{
+  font-weight:200;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--warm);display:block;margin-bottom:8px;
+}
+.card-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:30px;color:var(--text);line-height:1.15;letter-spacing:1px;
+}
+.card-title em{font-style:italic;color:var(--brown);}
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:0 auto 20px;width:55%;
+}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--warm),transparent);}
+.divider-dot{width:4px;height:4px;border-radius:50%;background:var(--warm);}
+
+
+/* slides */
+.slides-outer{overflow:hidden;width:100%;}
+.slides-track{
+  display:flex;width:300%;
+  transition:transform .52s cubic-bezier(.4,0,.2,1);
+  cursor:grab;
+}
+.slides-track:active{cursor:grabbing;}
+.slide{width:calc(100%/3);padding:0 2px;}
+.slide p{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:17px;line-height:1.92;color:var(--text);letter-spacing:.3px;
+  min-height:110px;
+}
+
+/* nav */
+.nav{
+  margin-top:24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dots{display:flex;gap:6px;}
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--sand);border:1px solid var(--warm);
+  transition:background .3s,transform .3s;
+}
+.dot.active{background:var(--warm);transform:scale(1.3);}
+.swipe-hint{
+  font-weight:200;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:5px;
+  transition:opacity .3s;
+}
+.swipe-hint svg{animation:slideRight 2s ease-in-out infinite;}
+@keyframes slideRight{
+  0%,100%{transform:translateX(0);opacity:.5;}
+  50%{transform:translateX(4px);opacity:.9;}
+}
+.final-note{
+  font-weight:200;font-size:11px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--warm);
+  opacity:0;transition:opacity .6s;pointer-events:none;
+}
+.final-note.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="bg-arc bg-arc-1"></div>
+<div class="bg-arc bg-arc-2"></div>
+
+<!-- INTRO -->
+<div id="intro-screen">
+  <span class="intro-label">1446 H</span>
+  <h1 class="intro-title">Selamat Hari Raya<br><em>Idul Fitri</em></h1>
+  <p class="intro-sub">untuk Nuy</p>
+
+  <div class="hearts-row">
+    <button class="heart-btn" id="h0">
+      <svg viewBox="0 0 44 44"><path class="hfill" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/><path class="hstroke" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/></svg>
+    </button>
+    <button class="heart-btn" id="h1">
+      <svg viewBox="0 0 44 44"><path class="hfill" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/><path class="hstroke" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/></svg>
+    </button>
+    <button class="heart-btn" id="h2">
+      <svg viewBox="0 0 44 44"><path class="hfill" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/><path class="hstroke" d="M22 38s-16-9.8-16-20a9 9 0 0 1 16-5.6A9 9 0 0 1 38 18c0 10.2-16 20-16 20z"/></svg>
+    </button>
+  </div>
+
+  <span class="tap-hint-intro">ketuk hati satu per satu</span>
+</div>
+
+<!-- CONTENT -->
+<div id="content-screen">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">1446 H</span>
+      <h1 class="card-title">Selamat Hari Raya <em>Idul Fitri</em></h1>
+    </div>
+    <div class="divider">
+      <div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div>
+    </div>
+
+
+<div class="slides-outer">
+      <div class="slides-track" id="track">
+        <div class="slide">
+          <p>Nuy, aku minta maaf atas segalanya. Aku tahu bahwa selama enam bulan terakhir, aku benar-benar telah mengkhianati kepercayaanmu. Aku menyadari betapa sabarnya kau bersamaku, menghiburku dengan tingkah lakumu yang tak terduga, tetapi aku malah membalasnya dengan tuduhan, fitnah, dan janji palsu yang tak pernah kutepati.</p>
+        </div>
+        <div class="slide">
+          <p>Aku sepenuhnya mengerti mengapa kau lelah sekarang dan memilih untuk menjauhkan diri. Kali ini, aku tidak ingin membuat janji lagi karena aku tahu kata-kataku tidak ada nilainya di matamu. Aku hanya ingin dengan tulus meminta maaf atas semua waktu dan energi yang telah kubuang untukmu karena perilakuku yang egois.</p>
+        </div>
+        <div class="slide">
+          <p>Terima kasih, Nuy, karena telah berada di sisi Dudut selama ini.<br><br>Semoga kau selalu sehat.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <span class="swipe-hint" id="swipeHint">
+        geser
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M2 5h6M5.5 2.5L8 5l-2.5 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="final-note" id="finalNote">Minal Aidin Wal Faizin</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== HEARTS =====
+const colors = ['#e8b4a0','#c9a87c','#d4956a','#f0c8a0','#e0a880','#d4b896'];
+let popped = 0;
+
+[0,1,2].forEach(i => {
+  document.getElementById('h'+i).addEventListener('click', function(){
+    if(this.classList.contains('popped')) return;
+    this.classList.add('popped');
+    popped++;
+
+    // burst particles
+    const rect = this.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    for(let p = 0; p < 14; p++){
+      const el = document.createElement('div');
+      el.className = 'particle';
+      const isHeart = p < 4;
+      if(isHeart){
+        el.style.width = '8px';
+        el.style.height = '8px';
+        el.style.background = 'none';
+        el.innerHTML = '♥';
+        el.style.fontSize = '10px';
+        el.style.color = colors[Math.floor(Math.random()*colors.length)];
+        el.style.lineHeight = '1';
+        el.style.width = 'auto';
+        el.style.height = 'auto';
+      } else {
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        const sz = 3+Math.random()*4;
+        el.style.width = sz+'px';
+        el.style.height = sz+'px';
+      }
+      el.style.left = cx+'px';
+      el.style.top  = cy+'px';
+      document.body.appendChild(el);
+
+      const angle = (p/14)*Math.PI*2 + Math.random()*0.4;
+      const dist  = 35+Math.random()*50;
+      const tx = Math.cos(angle)*dist;
+      const ty = Math.sin(angle)*dist;
+      el.animate([
+        {transform:`translate(-50%,-50%) scale(1)`, opacity:1},
+        {transform:`translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity:0}
+      ], {duration:500+Math.random()*250, easing:'cubic-bezier(.2,.8,.4,1)', fill:'forwards'});
+      setTimeout(()=>el.remove(), 800);
+    }
+
+    if(popped === 3){
+      setTimeout(()=>{
+        document.getElementById('intro-screen').classList.add('hide');
+        setTimeout(()=>document.getElementById('content-screen').classList.add('show'), 300);
+      }, 400);
+    }
+  });
+});
+
+// ===== SWIPE =====
+const track = document.getElementById('track');
+const dotsEl = document.querySelectorAll('.dot');
+const swipeHint = document.getElementById('swipeHint');
+const finalNote = document.getElementById('finalNote');
+let cur = 0, startX = 0, dragging = false;
+
+function goTo(n){
+  if(n < 0 || n > 2) return;
+  cur = n;
+  track.style.transform = `translateX(-${cur*(100/3)}%)`;
+  dotsEl.forEach((d,i) => d.classList.toggle('active', i===cur));
+  if(cur === 2){
+    swipeHint.style.opacity = '0';
+    finalNote.classList.add('show');
+  } else {
+    swipeHint.style.opacity = '1';
+    finalNote.classList.remove('show');
+  }
+}
+
+// touch
+track.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; dragging=true; },{passive:true});
+track.addEventListener('touchend', e=>{
+  if(!dragging) return; dragging=false;
+  const dx = e.changedTouches[0].clientX - startX;
+  if(Math.abs(dx)>40) goTo(cur+(dx<0?1:-1));
+});
+
+// mouse
+track.addEventListener('mousedown', e=>{ startX=e.clientX; dragging=true; e.preventDefault(); });
+window.addEventListener('mousemove', e=>{ if(dragging) e.preventDefault(); });
+window.addEventListener('mouseup', e=>{
+  if(!dragging) return; dragging=false;
+  const dx = e.clientX - startX;
+  if(Math.abs(dx)>40) goTo(cur+(dx<0?1:-1));
+});
+</script>
+</body>
+</html>
